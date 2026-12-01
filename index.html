@@ -7,56 +7,72 @@
 <style>
 @font-face{font-family:Marianne;font-weight:400;src:local("Marianne"),local("Marianne-Regular"),url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Regular.woff2") format("woff2")}
 @font-face{font-family:Marianne;font-weight:700;src:local("Marianne Bold"),local("Marianne-Bold"),url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Bold.woff2") format("woff2")}
-:root{--bg:#fff;--card:#fff;--ink:#1c1b2e;--mut:#55526b;--line:#d7d3ec;--acc:#130089;--sec:#ab0345;--accbg:#efedfa;--nd:#625f78}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Marianne,Arial,"Helvetica Neue",sans-serif}
-header{background:var(--acc);border-bottom:6px solid var(--sec);color:#fff}header>div{padding:26px 20px;max-width:1180px;margin:auto}
-h1{font:700 1.65rem/1.25 Marianne,Arial,"Helvetica Neue",sans-serif;margin:0 0 6px;color:#fff}
-.sub{color:#fff;opacity:.92;margin:0;max-width:70ch}
-.bar{max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-button{font:600 .95rem Marianne,Arial,"Helvetica Neue",sans-serif;cursor:pointer}
-.tab{padding:9px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px}
-.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.tab span{font-weight:400;opacity:.8;margin-left:6px}
-input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1180px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:24px}
-@media(max-width:800px){.wrap{grid-template-columns:1fr}}
-nav{align-self:start;position:sticky;top:12px}
-@media(max-width:800px){nav{position:static}}
-nav h2{font:700 .9rem Marianne,Arial,"Helvetica Neue",sans-serif;color:var(--sec);margin:14px 0 4px}
-nav button{display:block;width:100%;text-align:left;padding:7px 10px;border:0;border-left:3px solid transparent;background:none;color:var(--ink);font-weight:400;border-radius:0 5px 5px 0}
-nav button:hover{background:var(--accbg)}
-nav button[aria-current=true]{border-left-color:var(--sec);color:var(--acc);background:var(--accbg);font-weight:700}
-nav small{color:var(--mut)}
-main h2{color:var(--acc);font:700 1.3rem Marianne,Arial,"Helvetica Neue",sans-serif;margin:0 0 4px}
-.cnt{color:var(--mut);margin:0 0 14px}
-article{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:16px 18px;margin-bottom:12px}
-article h3{font:700 1.05rem/1.35 Marianne,Arial,"Helvetica Neue",sans-serif;margin:0 0 4px}
-.dom{color:var(--sec);font:.85rem Marianne,Arial,"Helvetica Neue",sans-serif;margin:0 0 6px}
-dl{margin:10px 0 0}
-dt{font:700 .85rem Marianne,Arial,"Helvetica Neue",sans-serif;color:var(--mut);margin-top:10px}
-dd{margin:2px 0 0}
-dd ul{margin:2px 0 0;padding-left:20px}
-.nd{color:var(--nd);font-style:italic}
-.cat{display:inline-block;background:var(--accbg);color:var(--acc);padding:1px 9px;border-radius:12px}
-footer{max-width:1180px;margin:10px auto 40px;padding:0 20px;color:var(--mut);font-size:.9rem}
 
+:root{--acc:#130089;--sec:#ab0345;--grad:linear-gradient(120deg,#130089 0%,#ab0345 100%);--bg:#fff;--card:#fff;--ink:#1c1b2e;--mut:#55526b;--line:#e3e0f3;--accbg:#f1effb;--nd:#625f78;--sh:0 10px 30px rgba(19,0,137,.08);--f:Marianne,Arial,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f)}
+button{font:600 .95rem var(--f);cursor:pointer}
+:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--acc);padding:8px 12px;z-index:9}.skip:focus{left:8px;top:8px}
-.maj{margin:8px 0 0;font-size:.85rem;opacity:.85}
-.bar select{padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
-.act{display:flex;gap:6px;flex-wrap:wrap}
-.act button{padding:9px 14px;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:6px}
+header{position:relative;overflow:hidden;background:var(--grad);color:#fff}
+header::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 68%)}
+header::after{content:"";position:absolute;width:380px;height:380px;left:-140px;bottom:-230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%)}
+header>div{position:relative;z-index:1;max-width:1180px;margin:auto;padding:64px 20px 92px}
+.eyebrow{display:inline-block;margin:0 0 18px;padding:5px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.12)}
+h1{margin:0 0 16px;max-width:18ch;font:700 clamp(2rem,5.2vw,3.5rem)/1.08 var(--f);letter-spacing:-.025em;color:#fff}
+.sub{margin:0;max-width:62ch;font-size:1.15rem;line-height:1.55;color:#fff;opacity:.94}
+.maj{margin:20px 0 0;font-size:.85rem;opacity:.85}
+.bar{position:relative;z-index:2;width:calc(100% - 40px);max-width:1140px;margin:-40px auto 0;padding:14px 16px;display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(19,0,137,.14)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:var(--accbg);border-radius:999px}
+.tab{padding:9px 18px;border:0;border-radius:999px;background:transparent;color:var(--acc)}
+.tab:hover{background:#fff}
+.tab[aria-selected=true]{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(19,0,137,.3)}
+.tab span{font-weight:400;opacity:.85;margin-left:6px}
+input,select{padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit}
+input{flex:1;min-width:220px}
+select{max-width:100%}
+input:focus,select:focus{border-color:var(--acc)}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act button{padding:10px 18px;border:1.5px solid var(--acc);border-radius:999px;background:#fff;color:var(--acc);transition:.15s}
 .act button:hover{background:var(--accbg)}
-.perma{margin-top:12px;padding:6px 12px;border:1px solid var(--sec);background:var(--card);color:var(--sec);border-radius:6px;font:600 .85rem Marianne,Arial,"Helvetica Neue",sans-serif}.perma:hover{background:var(--accbg)}
+.act #csv{background:var(--grad);border-color:transparent;color:#fff}
+.act #csv:hover{filter:brightness(1.1)}
+.wrap{max-width:1180px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:290px 1fr;gap:32px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}header>div{padding:44px 20px 80px}}
+nav{align-self:start;position:sticky;top:16px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+@media(max-width:800px){nav{position:static}}
+nav h2{margin:16px 6px 6px;font:700 .75rem var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--sec)}
+nav h2:first-child{margin-top:4px}
+nav button{display:block;width:100%;text-align:left;padding:9px 12px;margin:2px 0;border:0;border-radius:12px;background:none;color:var(--ink);font-weight:400;transition:.15s}
+nav button:hover{background:var(--accbg)}
+nav button[aria-current=true]{background:var(--grad);color:#fff;font-weight:600}
+nav small{opacity:.75}
+main h2{margin:0 0 4px;font:700 clamp(1.4rem,3vw,2rem)/1.2 var(--f);letter-spacing:-.015em;color:var(--acc)}
+.cnt{margin:0 0 20px;color:var(--mut)}
+article{position:relative;overflow:hidden;margin-bottom:18px;padding:26px 26px 22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+article::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad)}
+article:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(19,0,137,.14)}
 article:focus{outline:3px solid var(--sec)}
-@media print{.bar,nav,.skip,.perma{display:none!important}.wrap{display:block}article{break-inside:avoid}header{background:#fff!important;color:var(--acc)!important;border-bottom:3px solid var(--sec)}h1{color:var(--acc)!important}}
+article h3{margin:0 0 6px;font:700 1.15rem/1.35 var(--f);color:var(--ink)}
+.dom{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:rgba(171,3,69,.09);color:var(--sec);font:600 .78rem var(--f)}
+dl{margin:14px 0 0}
+dt{margin-top:14px;font:700 .72rem var(--f);letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+dd{margin:4px 0 0}
+dd ul{margin:2px 0 0;padding-left:20px}
+dd li::marker{color:var(--sec)}
+.nd{color:var(--nd);font-style:italic}
+.cat{display:inline-block;padding:3px 14px;border-radius:999px;background:var(--accbg);color:var(--acc);font-weight:600;font-size:.92rem}
+.perma{margin-top:16px;padding:7px 16px;border:1.5px solid var(--sec);border-radius:999px;background:#fff;color:var(--sec);font:600 .85rem var(--f);transition:.15s}
+.perma:hover{background:var(--sec);color:#fff}
+footer{margin:56px 0 0;padding:34px max(20px,calc((100% - 1140px)/2));background:var(--acc);border-top:6px solid var(--sec);color:#fff;font-size:.9rem;opacity:1}
+@media print{.bar,nav,.skip,.perma{display:none!important}.wrap{display:block;margin:0}header{background:#fff!important;color:var(--acc)!important;border-bottom:3px solid var(--sec)}header::before,header::after{display:none}header>div{padding:16px 0}h1,.sub{color:var(--acc)!important}article{break-inside:avoid;box-shadow:none}footer{background:#fff!important;color:#000!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header><div>
+<p class="eyebrow">Igas · Annexe VI</p>
 <h1>Cas d’usage de l’IA dans les administrations publiques</h1>
 <p class="sub">Panorama recensé par la mission dans les administrations publiques françaises (annexe VI du rapport). Choisissez un type de cas d’usage, puis un domaine.</p>
 <p class="maj">Mise à jour : 24 novembre 2026 · Données déclaratives</p></div>
