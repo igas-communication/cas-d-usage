@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI use cases in French public administration – Annex VI</title>
+<title>Cas d’usage de l’IA dans les administrations publiques – Annexe VI</title>
 <style>
 @font-face{font-family:Marianne;font-weight:400;src:local("Marianne"),local("Marianne-Regular"),url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Regular.woff2") format("woff2")}
 @font-face{font-family:Marianne;font-weight:700;src:local("Marianne Bold"),local("Marianne-Bold"),url("https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.12.1/dist/fonts/Marianne-Bold.woff2") format("woff2")}
@@ -85,183 +85,183 @@ footer{margin:56px 0 0;padding:34px max(20px,calc((100% - 1140px)/2));background
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Aller au contenu</a>
 <header><div>
-<p class="eyebrow">IGAS Report No. 2025-089R · Annex VI</p>
-<h1>AI use cases in French public administration</h1>
-<p class="sub">Overview of use cases identified by the mission in French public administration (Annex VI of the report). Choose a type of use case, then a domain.</p>
-<p class="maj">Last updated: 24 November 2026 · Self-reported data</p>
-<p class="maj hint">Tip: hover over or tap an underlined acronym to see what it stands for.</p></div>
+<p class="eyebrow">Rapport IGAS N° 2025-089R · Annexe VI</p>
+<h1>Cas d’usage de l’IA dans les administrations publiques</h1>
+<p class="sub">Panorama recensé par la mission dans les administrations publiques françaises (annexe VI du rapport). Choisissez un type de cas d’usage, puis un domaine.</p>
+<p class="maj">Mise à jour : 24 novembre 2026 · Données déclaratives</p>
+<p class="maj hint">Astuce : survolez ou touchez un acronyme souligné pour afficher sa signification.</p></div>
 </header>
 <div class="bar">
 <div class="tabs" role="tablist" id="tabs"></div>
-<input id="q" type="search" placeholder="Search all use cases (tool, administration, keyword)" aria-label="Search">
-<select id="cat" aria-label="Filter by benefit type"></select>
-<div class="act"><button type="button" id="reset" hidden>Reset</button><button type="button" id="csv">Export to CSV</button><button type="button" id="print">Print / PDF</button></div>
+<input id="q" type="search" placeholder="Rechercher dans tous les cas d’usage (outil, administration, mot-clé)" aria-label="Rechercher">
+<select id="cat" aria-label="Filtrer par catégorie de gain"></select>
+<div class="act"><button type="button" id="reset" hidden>Réinitialiser</button><button type="button" id="csv">Exporter en CSV</button><button type="button" id="print">Imprimer / PDF</button></div>
 </div>
-<div class="wrap"><nav id="nav" aria-label="Domains"></nav><main id="main" tabindex="-1" aria-live="polite"></main></div>
-<footer>Self-reported information provided to the mission, not systematically verified. This inventory is neither exhaustive nor definitive. N/A: not available. Reader’s note: “French departments” are France’s département-level local authorities, and the French Ministry of the Interior is comparable to the UK Home Office. Source: Annex VI, “Overview of use cases identified by the mission in French public administration”.</footer>
+<div class="wrap"><nav id="nav" aria-label="Domaines"></nav><main id="main" tabindex="-1" aria-live="polite"></main></div>
+<footer>Éléments déclaratifs transmis à la mission, non vérifiés systématiquement. Recensement ni exhaustif ni pérenne. N.D. : non disponible. Source : annexe VI, « Panorama de cas d’usage recensés par la mission dans les administrations publiques françaises ».</footer>
 <script>
-const CATS={T:"Time savings on tasks performed",Q:"Improved quality of work",S:"Improved quality of service",D:"Improved decision-making",F:"Financial gains",A:"Greater attractiveness",I:"Improved public image of the organisation"};
-const TYPES={g:"General-purpose",f:"Support functions",m:"Core missions and sector-specific"};
-/* Entry: [use case, administrations (separated by “ ; ”), gain category code, examples of gains (separated by “ ; ”)] */
+const CATS={T:"Gains de temps sur tâches réalisées",Q:"Qualité du travail améliorée",S:"Qualité du service améliorée",D:"Prise de décision améliorée",F:"Gains financiers",A:"Meilleure attractivité",I:"Amélioration de l’image de l’organisation"};
+const TYPES={g:"Généralistes",f:"Fonctions support",m:"Métiers et sectoriels"};
+/* Entrée : [cas d’usage, administrations (séparées par « ; »), code catégorie de gain, exemples de gains (séparés par « ; »)] */
 const D={
 g:[
-["General administrative tasks",[
-["General-purpose assistant (drafting documents, meeting minutes, letters, emails, document search)","Ministries for Social Affairs (Copilot, SocleIA) ; Ministry of Justice (Albert) ; Ministry of the Economy and Finance: DGFiP, DGE (Keskia, Noota) ; Various ministries (Assistant IA) ; Bourgogne-Franche-Comté Region and Regional Digital and AI Agency (CmonIA) ; French departments: Loiret (Claude), Dordogne, Yonne, Isère (in-house solution) ; City of Paris (Copilot) ; Social security bodies: CNAV, CNAF, Urssaf (MonIA) ; UCANSS (Copilot) ; ANSM (Le Chat) ; ARS (Copilot) ; University of Rennes (RAGaRenn) ; Healthcare institutions: Angers University Hospital (ChatGPT), Côte d’Opale Territorial Hospital Group, Grenoble Alpes University Hospital, Hôpital Européen de Marseille, South Brittany Territorial Hospital Group, Vaucluse Territorial Hospital Group (Copilot), Hospices Civils de Lyon (Le Chat, ChatGPT), Poitiers University Hospital (Le Chat), Rennes University Hospital","T","CNAV: 20 to 30% time savings on short tasks such as meeting minutes ; ARS: half an hour saved on each set of meeting minutes ; French departments: Loiret and Yonne: time savings of 20 to 50% ; Somme: an average of 30 minutes saved per staff member per day ; Indre-et-Loire: savings on transcription services"],
-["Multi-purpose portal (document search, document analysis, document summarisation, document anonymisation, document drafting, translation, data analysis, model selection, mailbox management, creation of custom assistants, prompt library, image analysis or creation)","France Travail (Chat FT) ; Ministry of the Armed Forces (GenIAl.intradef) ; Ministry of the Interior / Home Office (MIrAI) ; Ministry of Ecological Transition (Generative AI Portal – PIAG) ; Ministry of Agriculture and Food (PIAG) ; Agence de services et de paiement ; CNAM (CamelIA) ; Île-de-France Region (GENiale)","T","France Travail: measured saving of 30 minutes per advisor per week, drafting a job posting now takes 3–4 minutes instead of 15, help with preparing interviews and writing minutes ; CNAM: 15 to 30 minutes saved per week per user (for 35% of users at end-2025)"]]],
-["Targeted administrative tasks",[
-["Internal document search","CNAV (Brévo) ; Ministry of the Economy and Finance (Eternel) ; Ministry of Ecological Transition (SofIA)","T","CNAV: quality improvements as well (drafting, design of information campaigns)"],
-["Audio transcription of board and committee meetings, production of minutes","French departments: Indre-et-Loire, Var, Val d’Oise (DélibIA), Lozère (TranscribIA), Meurthe-et-Moselle (CaTia54) ; Île-de-France Region ; CNAM (Dicte.IA)","T","French department of Indre-et-Loire and Île-de-France region: savings on outsourced services ; CNAM: improved quality of work, drafting aligned with in-house communication standards, automated quality control"],
-["Asynchronous transcription and multi-language translation","Ministry for Europe and Foreign Affairs (DiploIA)","T","MEAE: audio transcription with 99% accuracy ; nearly 3 hours of work saved on average per hour of recording, quality gain from better-structured transcripts"],
-["Document anonymisation","Urssaf (IAnonymisation)","T","Accuracy improved from 90% to 98% thanks to AI"]]]
+["Tâches administratives générales",[
+["Assistant généraliste polyvalent (rédaction de documents, de comptes rendus, de courrier, de mail, recherche documentaire)","Ministères sociaux (Copilot, SocleIA) ; Ministère de la justice (Albert) ; Ministère de l’économie et des finances : DGFiP, DGE (Keskia, Noota) ; Divers ministères (Assistant IA) ; Région Bourgogne-Franche-Comté et Agence Régionale du numérique et de l’IA (CmonIA) ; Départements : Loiret (Claude), Dordogne, Yonne, Isère (solution interne) ; Ville de Paris (Copilot) ; Organismes de sécurité sociale : CNAV, CNAF, Urssaf (MonIA) ; UCANSS (Copilot) ; ANSM (Le Chat) ; ARS (Copilot) ; Université de Rennes (RAGaRenn) ; Établissements de santé : CHU d’Angers (ChatGPT), GHT de la Côte d’Opale, CHU de Grenoble Alpes, hôpital européen de Marseille, GHT Bretagne Sud, GHT Vaucluse (Copilot), Hospices Civils de Lyon (Le Chat, ChatGPT), CHU de Poitiers (Le Chat), CHU de Rennes","T","CNAV : gain de 20 à 30 % de temps sur des tâches courtes comme les comptes rendus ; ARS : gain de 30 minutes par compte rendu ; départements : Loiret et Yonne : gains de temps de 20 à 50 % ; Somme : gains de temps moyen de 30 minutes par agent par jour ; Indre-et-Loire : économie de prestations de transcription"],
+["Portail multi-usages (recherche documentaire, analyse documentaire, synthèse documentaire, anonymisation de documents, rédaction de documents, traduction, analyse de données, choix du modèle, gestion de la boîte mail, construction d’assistants privés, promptothèque, analyse ou création d’images)","France Travail (Chat FT) ; Ministère des armées (GenIAl.intradef) ; Ministère de l’intérieur (MIrAI) ; Ministère de la transition écologique (Portail des IA génératives – PIAG) ; Ministère de l’agriculture et de l’alimentation (PIAG) ; Agence de services et de paiement ; CNAM (CamelIA) ; Région Île-de-France (GENiale)","T","France Travail : gain mesuré de 30 minutes par conseiller par semaine, rédaction d’une offre d’emploi passe de 15 minutes à 3-4 minutes, aide à la préparation des entretiens et à la rédaction des comptes rendus ; CNAM : 15 à 30 minutes par semaine par utilisateur (pour 35 % des utilisateurs fin 2025)"]]],
+["Tâches administratives ciblées",[
+["Recherche documentaire interne","CNAV (Brévo) ; Ministère de l’économie et des finances (Eternel) ; Ministère de la transition écologique (SofIA)","T","CNAV : gain de qualité également (rédaction, création de campagnes d’information)"],
+["Transcription audio d’instances et de commissions, réalisation de comptes rendus de réunions","Départements : Indre-et-Loire, Var, Val d’Oise (DélibIA), Lozère (TranscribIA), Meurthe-et-Moselle (CaTia54) ; Région Île-de-France ; CNAM (Dicte.IA)","T","CD 37 et région Île-de-France : économies de prestations de services ; CNAM : qualité du travail améliorée, rédaction alignée sur le standard de communication, contrôle qualité automatisé"],
+["Transcription asynchrone et traduction multi-langues","Ministère de l’Europe et des affaires étrangères (DiploIA)","T","MEAE : transcription audio optimisée avec une fiabilité de 99 % ; gain de près de 3 heures de travail en moyenne pour 1 heure d’enregistrement, gain qualitatif via la structuration de la transcription"],
+["Anonymisation de documents","Urssaf (IAnonymisation)","T","Fiabilité améliorée grâce à l’IA (passage de 90 % à 98 %)"]]]
 ],
 f:[
-["Procurement and supply – Award and performance of public contracts",[
-["Preparation of contract and tender documents, summary and analysis of bids, drafting of bid evaluation reports, sending of award notification letters, monitoring of contract performance","Healthcare institutions: Périgueux General Hospital (MA-IA), Southern Alps Territorial Hospital Group ; UniHA (NAIA)","T","Time savings for procurement officers"],
-["Supplier sourcing, help with drafting clauses and analysing bids, multi-criteria analysis","State Procurement Directorate: also involving ministerial procurement departments, regional procurement platforms (PFRA) and several public bodies, in conjunction with the Directorate General for Enterprise (DGE)","T","Time savings of over 60% on these tasks and quality gains (completeness and relevance)"],
-["Market research","UGAP (Salesforce)","Q",""]]],
-["Procurement and supply – Supply / inventory management",[
-["Reducing food waste in school canteens","Local authorities: French department of Meurthe-et-Moselle, Nantes Métropole, city of Troyes","F","Nantes Métropole: forecast accuracy improved from 93% (ten weeks ahead) to 98% (three weeks ahead)"]]],
-["Legal affairs – Legal monitoring, research and analysis",[
-["Legal research, analysis of regulations and/or case law, summary of texts, help with drafting replies","UCANSS, Urssaf (CRA Assist) ; Ministry of the Interior / Home Office (JuriGPT) ; Ministry for Europe and Foreign Affairs (DiploIA) ; Ministries of the Economy and Finance: DAJ (Doctrine) ; Ministries for Social Affairs: DAJ ; Ministry of Agriculture: DAJ (PIAG) ; French departments: Loiret (Perplexity Pro), Dordogne, Yonne ; Healthcare institutions: Angers University Hospital, Diaconesses Croix Saint-Simon Hospital Group (Doctrine)","T","French departments: 50% time savings for complex research (Loiret) and 50% time savings for case law research (Yonne) ; UCANSS: 70% of answers rated relevant ; Urssaf: writing quality and user satisfaction improved ; Angers University Hospital: savings on legal fees"]]],
-["Legal affairs – Drafting of regulations",[
-["Help with drafting council resolutions","Pays de la Loire Region (DélibIA)","",""]]],
-["Budgetary, accounting and financial management – Billing / revenue collection",[
-["Processing of administrative documents for compliance checks (billing, medical coding)","Healthcare institutions: Créteil Intercommunal General Hospital ; Association hospitalière Nord Artois Cliniques (DIMBOX IA) ; Central Manche Territorial Hospital Group ; Clermont Ferrand University Hospital ; Hôpital Sainte Camille ; South Yvelines Territorial Hospital Group (Collective Thinking) ; Albi General Hospital ; Amiens Picardie University Hospital ; Limoges University Hospital ; Métropole Savoie General Hospital ; Lille University Hospital (SanCare) ; Beauvais General Hospital","T","Improved compliance checking of medical transport invoicing based on Google data ; Limoges University Hospital: €400k of additional revenue in 2023 through improved medical coding quality ; Beauvais General Hospital: estimated gains of €150 to 200k per year"],
-["Processing of administrative documents for compliance checks and payment processing (expense claims)","French department of Loiret (Claude)","T",""],
-["Processing of administrative documents for managing research funding (preparing funding application files, inter-departmental invoicing)","Nancy University Hospital","T","Time savings equivalent to 0.5 to 1 FTE"]]],
-["Budgetary, accounting and financial management – Budget and financial monitoring",[
-["Forecasting and monitoring of revenue: real estate transfer duties, debt management","French department of Côte d’Or, Var","D","Better revenue forecasting through improved projections, support for policy decisions"],
-["Predictive analysis of the budgetary and financial situation","French departments: Bouches-du-Rhône, Var (Gemini), Vienne","",""],
-["Predictive analysis for financial monitoring of municipalities","Ministries of the Economy and Finance: DGFiP","T",""]]],
-["Infrastructure management – Facilities maintenance planning",[
-["Document analysis to prioritise maintenance of facilities and infrastructure","Local authorities: French departments (Calvados and Manche (Vialytics), Côte d’Or, Lozère, Var), city of Paris (Dansmarue) ; IGN (Panoramax)","T","City of Paris: one million photos processed per year"],
-["Facilities maintenance planning (equipment fleet management)","Ministry of the Armed Forces: Defence Infrastructure Service","F",""],
-["Reading of architectural plans","Ministry of the Interior / Home Office: DGSCGC (Directorate General for Civil Protection and Crisis Management)","Q",""]]],
-["Infrastructure management – Water network management",[
-["Data analysis (water leak detection, network analysis) to prioritise maintenance operations on the water network (preventive maintenance, more responsive corrective maintenance)","Local authorities: French departments (Corrèze, Côte d’Or, Hérault, Val-de-Marne), municipality of Saint-Savin (Leakmited)","T","Municipality of Saint-Savin: savings of 150 m3 of water per day (leaks avoided), network efficiency up from 75% to 90%"]]],
-["Infrastructure management – Energy expenditure management",[
-["Analysis of energy consumption","Local authorities: French departments (Côte d’Or, Vienne), city of Saint-Sulpice-La-Forêt","F","City of Saint-Sulpice-La-Forêt: savings of €45,000 over six years"]]],
-["Human resources – Recruitment",[
-["Preparation of a job description","Regional health agencies (Copilot)","T","Saving of 45 minutes per job description"],
-["Preparation of a job description","Ministry of National Education (Virtuo)","",""],
-["Matching job vacancies with applications","DGAFP (“Choisir le service public” platform)","S",""]]],
-["Human resources – Staff management",[
-["Management of HR files, disciplinary procedures","Nancy University Hospital","",""],
-["Management of employment contracts, promotions and administrative status of local authority employees","Haute-Savoie management centre","Q","20% time saved on checking HR decisions, redeployed to advising local authorities ; Lower staff turnover in the team concerned"],
-["Analysis of annual performance reviews","French department of Meurthe-et-Moselle","D",""]]],
-["Human resources – Training management",[
-["Processing of training funding applications","AGEFIPH (Salesforce)","T","Application processing time cut by two-thirds"],
-["Training of new employees: onboarding chatbot","CNAM","A",""]]],
-["Human resources – Staff relations",[
-["Answering staff questions","Conseil d’État ; Healthcare institutions: Nancy University Hospital, Montpellier University Hospital ; Ministries of the Economy and Finance: DGDDI (3D - HR support chatbot) ; DGAFP ; Local authorities: Île-de-France Region (Copilot), French departments (Calvados and Loiret (Wikit), Manche), cities (Créteil, Lille, Versailles) ; Social security: Urssaf (Prhoxima), CNAV (aRHiane) ; Nancy and Poitiers regional education authorities (HR chatbots)","S","Poitiers regional education authority: 95% drop in the number of calls and 63% drop in the number of emails, improved workplace wellbeing and response quality ; Nancy regional education authority: return on investment expected after two years"]]],
-["Human resources – Shift scheduling",[
-["Creation of shift schedules","Healthcare institutions: Brest University Hospital ; Métropole Savoie General Hospital (HOPIA) ; Réunion Territorial Hospital Group ; Clermont Ferrand University Hospital","Q",""]]],
-["Information systems – IT development",[
-["Coding assistance","Agence de services et de paiement (Copilot) ; Healthcare institutions: Lille University Hospital ; Social security: Urssaf, CNAM, CNAV","A","CNAM: productivity gains estimated at 5% based on 100 developers in testing ; CNAV: gains of 30 minutes to two hours per week per developer"]]],
-["Information systems – Cybersecurity and network and infrastructure monitoring",[
-["Cyber risk monitoring and mitigation","Healthcare institutions: Poitiers University Hospital (Darktrace), Deux Sèvres Territorial Hospital Group","Q","Improved incident response capability"]]],
-["Information systems – IT and technical support",[
-["IT user support","Local authorities: Île-de-France Region ; French departments (Morbihan, Corrèze, Loir-et-Cher, Loiret, Somme, Val d’Oise) ; Healthcare institutions: Nancy University Hospital, Montpellier University Hospital ; Ministries of the Economy and Finance: DGDDI ; Ministry of the Interior / Home Office (MIrAI) ; Ministry of Agriculture ; Urssaf (Polaris)","S",""],
-["Digital user barometer","Ministries of the Economy and Finance: General Secretariat","S",""]]]
+["Achats et approvisionnement – Passation et exécution d’un marché public",[
+["Préparation de documents contractuels et des pièces d’appel d’offres, synthèse et analyse des offres, rédaction des rapports d’analyse, envoi des courriers de notifications, suivi de l’exécution","Établissements de santé : CH de Périgueux (MA-IA), GHT Alpes du Sud ; UniHA (NAIA)","T","Économie de temps sur les postes d’acheteur"],
+["Sourcing des fournisseurs, aide à la rédaction des clauses, à l’analyse des offres, analyse multicritères","Direction des achats de l’État : mobilisant également des services acheteurs ministériels, des plateformes régionales des achats (PFRA) et plusieurs établissements publics, en lien avec la direction générale des entreprises (DGE)","T","Gain de temps supérieurs à 60 % sur ces tâches et gain qualitatif (complétude et pertinence)"],
+["Prospection du marché","UGAP (Salesforce)","Q",""]]],
+["Achats et approvisionnement – Approvisionnement / gestion des stocks",[
+["Lutte contre gaspillage alimentaire dans les cantines scolaires","Collectivités territoriales : département de Meurthe-et-Moselle, Nantes Métropole, ville de Troyes","F","Nantes Métropole : amélioration du taux de fiabilité de la prévision de 93 % (horizon dix semaines) à 98 % (horizon trois semaines)"]]],
+["Affaires juridiques – Veille, recherche et analyse juridique",[
+["Recherche juridique, analyse de la réglementation et/ou jurisprudence, synthèse de textes, aide à la rédaction de réponses","UCANSS, Urssaf (CRA Assist) ; Ministère de l’intérieur (JuriGPT) ; Ministère des affaires étrangères (DiploIA) ; Ministères économiques et financiers : DAJ (Doctrine) ; Ministères sociaux : DAJ ; Ministère de l’agriculture : DAJ (PIAG) ; Départements : Loiret (Perplexity Pro), Dordogne, Yonne ; Établissements de santé : CHU d’Angers, GHT Diaconesses Croix Saint-Simon (Doctrine)","T","Départements : 50 % de gains de temps pour les recherches complexes (Loiret) et 50 % de gains de temps pour la recherche de jurisprudence (Yonne) ; UCANSS : taux de pertinence des réponses de 70 % ; Urssaf : qualité rédactionnelle et satisfaction des utilisateurs améliorées ; CHU d’Angers : économie de frais d’avocat"]]],
+["Affaires juridiques – Production réglementaire",[
+["Aide à la rédaction des délibérations","Région Pays de Loire (DélibIA)","",""]]],
+["Gestion budgétaire, comptable et financière – Facturation / recouvrement",[
+["Traitement de pièces administratives pour contrôle de conformité (facturation, codage)","Établissements de santé : CH intercommunal de Créteil ; Association hospitalière Nord Artois Cliniques (DIMBOX IA) ; GHT Centre Manche ; CHU de Clermont Ferrand ; Hôpital Sainte Camille ; GHT Yvelines Sud (Collective Thinking) ; CH d’Albi ; CHU Amiens Picardie ; CHU de Limoges ; CH Métropole Savoie ; CHU de Lille (SanCare) ; CH de Beauvais","T","Contrôle amélioré de conformité des facturations des transporteurs sanitaires à partir de données Google ; CHU de Limoges : 400 k€ de recettes supplémentaires en 2023 par l’amélioration de la qualité du codage ; CH de Beauvais : gains estimés entre 150 et 200 k€ par an"],
+["Traitement de pièces administratives pour contrôle de conformité et liquidation (notes de frais)","Département du Loiret (Claude)","T",""],
+["Traitement de pièces administratives pour gestion des financements de recherche (préparation des dossiers de demande de financement, facturation interservices)","CHU de Nancy","T","Gain de temps équivalent à 0,5 voire 1 ETP"]]],
+["Gestion budgétaire, comptable et financière – Suivi budgétaire et financier",[
+["Prévision et suivi de recettes : droits de mutation à titre onéreux, gestion de la dette","Département de la Côte d’Or, du Var","D","Anticipation des recettes par une amélioration de la projection, appui à la décision politique"],
+["Analyse prédictive de la situation budgétaire et financière","Départements : Bouches-du-Rhône, Var (Gemini), Vienne","",""],
+["Analyse prédictive pour suivi financier des communes","Ministères économiques et financiers : DGFiP","T",""]]],
+["Gestion des infrastructures – Organisation de la maintenance des installations",[
+["Analyse documentaire pour prioriser la maintenance des installations et infrastructures","Collectivités territoriales : départements (Calvados et Manche (Vialytics), Côte d’Or, Lozère, Var), ville de Paris (Dansmarue) ; IGN (Panoramax)","T","Ville de Paris : traitement d’un million de photos par an"],
+["Organisation de la maintenance des installations (gestion du parc matériel)","Ministère des armées : service d’infrastructure de la défense","F",""],
+["Lecture de plans architecturaux","Ministère de l’intérieur : DGSCGC (direction générale de la sécurité civile et de la gestion des crises)","Q",""]]],
+["Gestion des infrastructures – Gestion du réseau d’eau",[
+["Analyse de données (détection de fuites d’eau, analyse du réseau) pour prioriser les opérations de maintenance sur le réseau d’eau (maintenance préventive, maintenance curative plus réactive)","Collectivités territoriales : départements (Corrèze, Côte d’Or, Hérault, Val-de-Marne), commune de Saint-Savin (Leakmited)","T","Commune de Saint-Savin : économie de 150 m3 d’eau par jour (fuites évitées), rendement du réseau passé de 75 % à 90 %"]]],
+["Gestion des infrastructures – Pilotage des dépenses d’énergie",[
+["Analyse des consommations d’énergie","Collectivités territoriales : départements (Côte d’Or, Vienne), ville de Saint-Sulpice-La-Forêt","F","Ville de Saint-Sulpice-La-Forêt : économie de 45 000 € en six ans"]]],
+["Ressources humaines – Recrutement",[
+["Préparation d’une fiche de poste","Agences régionales de santé (Copilot)","T","Gain de 45 minutes par fiche de poste"],
+["Préparation d’une fiche de poste","Ministère de l’éducation nationale (Virtuo)","",""],
+["Rapprochement entre offres d’emploi et candidatures","DGAFP (plateforme « Choisir le service public »)","S",""]]],
+["Ressources humaines – Gestion des agents publics",[
+["Gestion des dossiers RH, procédures disciplinaires","CHU de Nancy","",""],
+["Gestion des contrats de travail, des avancements et des positions administratives des agents des collectivités territoriales","Centre de gestion de la Haute-Savoie","Q","Gain de 20 % de temps sur le contrôle des actes, réorienté vers le conseil aux collectivités territoriales ; Diminution du taux de rotation de l’équipe concernée"],
+["Analyse des entretiens d’évaluation annuels","Département de Meurthe-et-Moselle","D",""]]],
+["Ressources humaines – Gestion de la formation",[
+["Instruction des dossiers de financement de formations","AGEFIPH (Salesforce)","T","Délai de traitement des dossiers divisé par trois"],
+["Formation des nouveaux agents : chatbot pour l’onboarding","CNAM","A",""]]],
+["Ressources humaines – Relation avec les collaborateurs",[
+["Réponse aux questions des collaborateurs","Conseil d’État ; Établissements de santé : CHU de Nancy, CHU de Montpellier ; Ministères économiques et financiers : DGDDI (3D - chatbot accompagnement RH) ; DGAFP ; Collectivités territoriales : Région Île-de-France (Copilot), départements (Calvados et Loiret (Wikit), Manche), villes (Créteil, Lille, Versailles) ; Sécurité sociale : Urssaf (Prhoxima), CNAV (aRHiane) ; Rectorats de Nancy et de Poitiers (chatbots RH)","S","Académie de Poitiers : baisse de 95 % du nombre d’appels et de 63 % du nombre de mails, qualité de vie au travail et qualité de réponse améliorées ; Rectorat de Nancy : retour sur investissement attendu à l’issue de deux années"]]],
+["Ressources humaines – Gestion des plannings",[
+["Confection des plannings","Établissements de santé : CHU de Brest ; CH Métropole Savoie (HOPIA) ; GHT de la Réunion ; CHU de Clermont Ferrand","Q",""]]],
+["Systèmes d’information – Développement informatique",[
+["Aide à la programmation informatique","Agence de services et de paiement (Copilot) ; Établissements de santé : CHU de Lille ; Sécurité sociale : Urssaf, CNAM, CNAV","A","CNAM : gains de productivité estimés à 5 % sur la base de 100 développeurs en test ; CNAV : gains de 30 minutes à deux heures par semaine par développeur"]]],
+["Systèmes d’information – Cybersécurité et supervision réseau et infrastructure",[
+["Suivi et couverture du risque cyber","Établissements de santé : CHU de Poitiers (Darktrace), GHT des Deux Sèvres","Q","Capacité de réplique améliorée"]]],
+["Systèmes d’information – Support informatique et technique",[
+["Réponse aux utilisateurs des outils informatiques","Collectivités : Région Île-de-France ; départements (Morbihan, Corrèze, Loir-et-Cher, Loiret, Somme, Val d’Oise) ; Établissements de santé : CHU de Nancy, CHU de Montpellier ; Ministères économiques et financiers : DGDDI ; Ministère de l’intérieur (MIrAI) ; Ministère de l’agriculture ; Urssaf (Polaris)","S",""],
+["Baromètre numérique des utilisateurs","Ministères économiques et financiers : secrétariat général","S",""]]]
 ],
 m:[
-["#Cross-cutting areas"],
-["Public policy design – Analysis of users’ needs / expectations",[
-["Analysis of geographic and forestry data (analysis of land use, predictive mapping of mineral resources)","IGN (OCS GE) ; French Geological Survey (BRGM)","",""],
-["Help with local area needs assessment (programmes, local contracts, specific data)","Regional health agencies (Copilot)","D","Improved local area analysis"]]],
-["Public policy design – Drafting of legislation and regulations",[
-["Help navigating the Customs Code","Ministries of the Economy and Finance: DGDDI (legal chatbot)","Q","Easier reading and improved understanding of the new Customs Code"],
-["Management of parliamentary amendments (analysis, routing and sorting, summary)","Ministries of the Economy and Finance (LlaMandement) ; Ministries for Social Affairs (GRAAL)","T","Ministries of the Economy and Finance: nearly five hours saved in allocating amendments to the Finance Bill among Tax Legislation Directorate teams ; Ministries for Social Affairs: 48 hours saved in allocating amendments among Social Security Directorate teams"],
-["Help with drafting legislative and regulatory texts","Ministries for Social Affairs: DAJ (Edile) ; Ministry of Regional Planning and Decentralisation: DGCL (Edile)","T",""],
-["Help with the prefectural legality review of local authority decisions (sorting and prioritisation of decisions to be reviewed)","Haute-Garonne prefecture (Prelex) ; Île-de-France regional prefecture","D","Île-de-France regional prefecture: processing time of decisions cut by two-thirds"],
-["Analysis of UN voting positions and UN documents","Ministry for Europe and Foreign Affairs (UN tool)","T",""]]],
-["Public policy implementation – Processing of applications",[
-["Processing of benefit applications (checking supporting documents, analysis of the file, help with decision-making) through to payment of the benefit","CNAF (processing of pregnancy declarations) ; French departments: Hérault, Vienne, Morbihan, Indre-et-Loire, Isère, Côte d’Or, Hautes-Pyrénées, Eure, Paris, Alpes-Maritimes, Meurthe-et-Moselle, Somme, Finistère","T","CNAF: 3.8 million documents processed in 2023, +10% compared to 2022 ; French department of Morbihan: file completeness rate of 40%"],
-["Management of foreign nationals’ rights","Ministry of the Interior / Home Office: Meurthe-et-Moselle prefecture","T","Staff time freed up and redeployed to open a France Services centre"],
-["Processing of administrative files (funding application for a therapeutic patient education programme) through to preparation of the reply letter","Regional health agencies (Copilot)","T","Analysis time savings of three hours per file"],
-["Processing of environmental authorisation applications","Ministry of Ecological Transition (LIRIAe)","T",""],
-["Processing of incoming documents (classification, sorting, routing)","France Travail (Panoptes)","T",""],
-["Processing of applications for electric bike subsidies","Île-de-France Region","",""]]],
-["Public policy implementation – Automatic completion of administrative and operational documents",[
-["Ambient listening for pre-filling administrative documents or patient records","Healthcare institutions","",""]]],
-["Public policy implementation – Targeting and personalisation of the public service offering",[
-["Data analysis to target job offers to be proposed to jobseekers and personalise advice and the service offering (training, workshops, speed-recruiting events)","France Travail (MatchFT)","S","Reduced recruitment time, improved candidate experience, higher response rate to text messages than to phone calls, better targeting of candidates for a job offer"],
-["Identification of vulnerable areas and areas of low take-up among people eligible for the APA","French department of Yonne (Alogia)","S",""]]],
-["Public policy evaluation and oversight – Fraud prevention",[
-["Data analysis for fraud detection","Agence de services et de paiement ; Ministries of the Economy and Finance: DGFiP (CFVR), DGDDI (Vitiviz, SARC) ; Ministries for Social Affairs: DGEFP (Dataviz-ciblage-AP) ; IGN (Foncier Innovant) ; Social security: CNAF (DMDE), CNAM, Urssaf","F","DGFiP: €43M in additional tax revenue in one year from detecting undeclared swimming pools ; Urssaf: two-thirds of on-site inspections are targeted through data mining"],
-["Detection of illicit products in parcels","Ministries of the Economy and Finance: DGDDI (100% scanning)","Q","Improved detection of illicit products and reduction in the number of parcels opened (expected gains)"]]],
-["Public policy evaluation and oversight – Inspection",[
-["Help with drafting and summarising inspection reports","Regional health agencies","T",""],
-["Help with targeting inspections of EHPADs (identification of weak signals)","Regional health agencies","D","Better targeting of inspections"]]],
-["Public policy evaluation and oversight – Internal quality management",[
-["Processing of compliance alerts and adverse events","Regional health agencies","D","Time savings and improved relevance of analysis through better identification of high-risk situations and weak signals"],
-["Preparation of replies to citizens’ complaints","Regional health agencies ; City of Paris","T","ARS: saving of 15 minutes per file"]]],
-["Relations with users – Communication with users",[
-["Creation and organisation of events","France Travail (ChatFT)","S",""],
-["External communication","Hôpital européen de Marseille (ChatGPT)","",""],
-["Drafting of minutes and administrative decisions in plain language","Île-de-France Region (Ma région près de chez moi)","I",""],
-["Informing users about their energy consumption","Nantes Métropole (Ekonom’IA)","S",""]]],
-["Relations with users – Answering questions and requests from employees and users",[
-["Handling of incoming calls: first-line response, triage and routing","Local authorities: French departments (Dordogne, Var, Vaucluse, Val d’Oise, Vienne), cities (Paris (assistant on the local urban development plan), Plaisir, Meudon) ; Social security: CNAM, Urssaf","S","Urssaf: incoming mail volume halved, 24% of calls handled automatically out of a sample of 3 million incoming calls, 7% of calls handled outside business hours"],
-["Handling of incoming emails: first-line response, triage and routing","Urssaf","S",""],
-["Help with replying to users","Ministries of the Economy and Finance: DGFiP (Econtact+), DGCCRF (Réponse conso) ; CNAV ; France Services centres (Albert) ; Healthcare institutions: Hôpital Paris Saint-Joseph – Marie Lannelongue, Hôpital Européen de Marseille","S","France Services centres: response time halved (from six to three days)"]]],
-["#Sector-specific areas"],
-["Economy and finance – Public finance management",[
-["First-line response to Chorus Pro users and referral to an advisor","Ministries of the Economy and Finance: AIFE (Chorus Pro chatbot)","S","80% of queries handled by the chatbot"],
-["Help with targeting risk-based expenditure checks","Ministries of the Economy and Finance: AIFE (risk-based expenditure check assistant)","D",""]]],
-["Education and higher education – Personalisation of service / support",[
-["Identification of pupils’ specific needs in French and mathematics, personalised teaching tools","Ministry of National Education (MIA Seconde)","S",""]]],
-["Education and higher education – Teaching",[
-["Creation of educational content (generation of quizzes from materials)","French departments","T",""],
-["Preparation of courses, help with marking","CentraleSupélec (Aristote)","T","Time savings of between two and four hours per week per teacher"]]],
-["Justice and public protection – Administrative justice",[
-["Help with handling appeals against administrative decisions (e.g. traffic offences)","Ministry of the Interior / Home Office (Astrée)","T",""],
-["Management of appeals to the parking fines tribunal (checking the completeness of files, pre-filling of data)","Conseil d’État","",""],
-["Document search (decisions, certificates, legislative history of a text, case law, preparation of an administrative request)","Conseil d’État","",""]]],
-["Justice and public protection – Civil and criminal justice",[
-["Classification of the criminal offence","Ministry of the Interior / Home Office (PredNatinf)","T",""],
-["Audio transcription of interviews with child victims","Ministry of the Interior / Home Office (Parole)","T",""],
-["Help with case preparation and summary of criminal proceedings","Paris Court of Appeal (Mon assistant pénal)","",""],
-["Help with case preparation and summary of civil proceedings","Paris Court of Appeal (Mon assistant civil)","",""],
-["Sorting and routing of appeals to the appropriate chambers","Cour de cassation","",""],
-["Anonymisation of court decisions prior to publication","Cour de cassation","",""]]],
-["Justice and public protection – Risk management",[
-["Detection of anomalies, unusual events or high-risk situations (extreme weather events, wildfires, illegal waste dumping…)","IGN (GéoAlbert, Panoramax) ; Local authorities: Centre-Val de Loire Region (PrevizO), French departments (Indre-et-Loire (Copilot), Côte d’Or (digital twin)), cities (Nîmes (Hydr.IA), Carnelle Pays-de-France)","D",""]]],
-["Mobility, transport – Passenger flow management",[
-["Mobility analysis (parking analysis, travel time optimisation)","Local authorities: Sicoval urban community (GPS tracking), city of Nancy","F",""]]],
-["Health and social affairs – Social support",[
-["AI assistant for social workers (help with writing reports and processing files)","French departments: Calvados (Agent14), Meurthe-et-Moselle, Isère, Haute-Saône, Côte d’Or, Corrèze, Ardennes, Deux-Sèvres","S","Meurthe-et-Moselle and Isère: makes it easier for social workers to follow up child welfare (ASE) and minimum income (RSA) cases"],
-["Multilingual translation","French department of Pyrénées-Atlantiques","S",""]]],
-["Health and social affairs – Pensions",[
-["Pension advice for micro, small and medium-sized enterprises","CNAV (IApasdequoi)","S",""]]],
-["Health and social affairs – Collection of contributions",[
-["Processing of monthly payroll social declarations (DSN) to correct reporting errors","Urssaf (DecaDNS)","T","Beyond time savings, better service delivery"]]],
-["Health and social affairs – Planning and organisation of care",[
-["Appointment scheduling, organisation of day hospitals","Nancy University Hospital","T","Beyond time savings, better service delivery"],
-["Handling and routing of calls to the “15” medical emergency number","Healthcare institutions: South Yvelines Territorial Hospital Group","Q",""],
-["Management of emergency department flows (anticipating patient flows, resource planning)","Healthcare institutions: North Saône et Loire Territorial Hospital Group, South Yvelines Territorial Hospital Group, Assistance Publique – Hôpitaux de Marseille, Tours University Hospital","S","Expected benefits (pilot under way): better allocation of resources (staff, beds) and shorter waiting times for patients"]]],
-["Health and social affairs – Financial benefits / funding of health and social care facilities",[
-["Processing of Departmental House for People with Disabilities (MDPH) files","CNSA","Q","Expected benefits (pilot under way): shorter processing times for benefit applications (currently 5 months on average, against a statutory maximum of 4 months)"],
-["Help with awarding subsidies to pharmacies in financial difficulty","CNAM (CamelIA)","Q","Helps maintain pharmacy coverage across the country"],
-["Preparation of the annual management review with a funded provider (analysis of the budget, the financial situation and the documents provided, preparation of the review)","Regional health agencies","T","Time savings of two hours per file"]]],
-["Labour and employment – Vocational training",[
-["Predictive analysis of the apprenticeship market and easier matching of apprenticeship vacancies with candidates","Ministries for Social Affairs: DGEFP (Parole)","S",""],
-["Management of apprenticeship contracts","Ministries for Social Affairs: DGEFP (Power automate)","T",""],
-["Moderation of survey responses and comments posted online","Ministries for Social Affairs: DGEFP (SIRIUS)","S",""]]],
-["Labour and employment – Employment",[
-["Drafting of job postings","France Travail (ChatFT)","T",""],
-["Summary of a jobseeker’s file","France Travail (NEO)","T","Frees up time for interviews and for the relationship with the jobseeker"],
-["Automatic recording of jobseekers’ job-search activities (speech-to-text): pilot on Youth Commitment Contracts in Île-de-France","France Travail (QualifFT)","S",""]]],
-["Labour and employment – Responses to citizens",[
-["Helping labour inspectors in DDETSPPs answer public queries","Ministries for Social Affairs: DNUM","T",""]]]
+["#Domaines transverses"],
+["Conception des politiques publiques – Analyse des besoins / attentes des usagers",[
+["Analyse de données géographiques et forestières (analyse de l’occupation des sols, cartographie prédictive des ressources minières)","Institut géographique national (OCS GE) ; Bureau de recherche géologiques et minières","",""],
+["Aide au diagnostic territorial (dispositifs, contrats locaux, données spécifiques)","Agences régionales de santé (Copilot)","D","Amélioration de l’analyse territoriale"]]],
+["Conception des politiques publiques – Production du cadre normatif",[
+["Assistance à la mobilisation du code des douanes","Ministères économiques et financiers : DGDDI (chatbot juridique)","Q","Lecture facilitée et compréhension améliorée du nouveau code des douanes"],
+["Gestion des amendements parlementaires (analyse, orientation et tri, synthèse)","Ministères économiques et financiers (LlaMandement) ; Ministères sociaux (GRAAL)","T","Ministères économiques et financiers : gain de près de cinq heures sur l’attribution des amendements au projet de loi de finances pour les équipes de la direction de la législation fiscale ; Ministères sociaux : gain de 48 heures sur l’attribution des amendements pour les équipes de la direction de la sécurité sociale"],
+["Aide à la rédaction de textes normatifs","Ministères sociaux : DAJ (Edile) ; Ministère de l’aménagement du territoire et de la décentralisation : DGCL (Edile)","T",""],
+["Aide au contrôle de légalité (tri et priorisation des actes à contrôler)","Préfecture de Haute-Garonne (Prelex) ; Préfecture de région Île-de-France","D","Préfecture de région Île-de-France : temps de traitement des actes divisé par trois"],
+["Analyse des positions de vote à l’ONU et des ressources documentaires onusiennes","Ministère des affaires étrangères (outil ONU)","T",""]]],
+["Mise en œuvre des politiques publiques – Instruction de dossiers",[
+["Instruction et traitement de dossier de demande de prestation (vérification des pièces justificatives, analyse du dossier, aide à la prise de décision) jusqu’au versement de l’allocation","CNAF (traitement des déclarations de grossesse) ; Départements : Hérault, Vienne, Morbihan, Indre-et-Loire, Isère, Côte d’Or, Hautes-Pyrénées, Eure, Paris, Alpes-Maritimes, Meurthe-et-Moselle, Somme, Finistère","T","CNAF : 3,8 millions de pièces traitées en 2023, + 10 % par rapport à 2022 ; Département du Morbihan : taux de complétude des dossiers de 40 %"],
+["Gestion des droits des étrangers","Ministère de l’intérieur : préfecture 54","T","Gains en effectifs redéployés pour créer une maison France Services"],
+["Instruction de dossiers administratifs (demande de financement de programme d’éducation thérapeutique) jusqu’à la préparation du courrier de réponse","Agences régionales de santé (Copilot)","T","Gain de temps d’analyse de trois heures par dossier"],
+["Instruction de dossiers d’autorisations environnementales","Ministère de la transition écologique (LIRIAe)","T",""],
+["Traitement de documents entrants (qualification, tri, orientation)","France Travail (Panoptes)","T",""],
+["Instruction de demandes de subventions pour vélos électriques","Région Île-de-France","",""]]],
+["Mise en œuvre des politiques publiques – Renseignement automatique de documents administratifs ou métiers",[
+["Écoute ambiante pour pré-remplissage de documents administratifs ou des dossiers des patients","Établissements de santé","",""]]],
+["Mise en œuvre des politiques publiques – Ciblage et personnalisation de la prestation de service public",[
+["Analyse de données pour cibler les offres d’emploi à proposer aux demandeurs d’emploi et personnaliser le conseil et l’offre de service (formation, ateliers, job dating)","France Travail (MatchFT)","S","Gain sur le délai de pourvoi d’un poste, expérience des candidats améliorée, taux de réponse aux SMS supérieur aux appels téléphoniques, meilleur ciblage des candidats sur une offre d’emploi"],
+["Identification des zones de fragilités et de territoires de non recours pour les bénéficiaires de l’APA","Département de l’Yonne (Alogia)","S",""]]],
+["Évaluation et contrôle de la mise en œuvre des politiques publiques – Lutte contre la fraude",[
+["Analyse de données pour détection de fraudes","Agence de services et de paiement ; Ministères économiques et financiers : DGFiP (CFVR), DGDDI (Vitiviz, SARC) ; Ministères sociaux : DGEFP (Dataviz-ciblage-AP) ; IGN (Foncier Innovant) ; Sécurité sociale : CNAF (DMDE), CNAM, Urssaf","F","DGFiP : gain de 43 M€ de recettes fiscales sur une année, grâce à la détection de piscines ; Urssaf : 2/3 des contrôles sur place sont issus du data mining"],
+["Détection des produits illicites dans les colis","Ministères économiques et financiers : DGDDI (100 % scanning)","Q","Détection de produits illicites améliorée et réduction du nombre de colis ouverts (gains attendus)"]]],
+["Évaluation et contrôle de la mise en œuvre des politiques publiques – Inspection",[
+["Aide à la rédaction et à la synthèse de rapports d’inspection","Agences régionales de santé","T",""],
+["Aide au ciblage des inspections des EHPAD (identification de signaux faibles)","Agences régionales de santé","D","Meilleur ciblage des contrôles"]]],
+["Évaluation et contrôle de la mise en œuvre des politiques publiques – Démarche qualité interne",[
+["Traitement des alertes de conformité et des évènements indésirables","Agences régionales de santé","D","Gain de temps et sur la pertinence de l’analyse par un meilleur repérage des situations à risque et des signaux faibles"],
+["Préparation de la réponse aux réclamations des citoyens","Agences régionales de santé ; Ville de Paris","T","ARS : gain de 15 minutes par dossier"]]],
+["Relation avec les usagers – Communication à destination des usagers",[
+["Création et organisation d’événements","France Travail (ChatFT)","S",""],
+["Communication externe","Hôpital européen de Marseille (ChatGPT)","",""],
+["Rédaction de procès-verbaux et décisions administratives en langage courant","Région Île-de-France (Ma région près de chez moi)","I",""],
+["Information des usagers sur leur consommation d’énergie","Nantes Métropole (Ekonom’IA)","S",""]]],
+["Relation avec les usagers – Réponse aux questions et sollicitations des agents et usagers",[
+["Gestion des flux d’appels entrants, première réponse, préqualification et orientation","Collectivités territoriales : départements (Dordogne, Var, Vaucluse, Val d’Oise, Vienne), villes (Paris (assistant sur le plan local d’urbanisme), Plaisir, Meudon) ; Sécurité sociale : CNAM, Urssaf","S","URSSAF : flux de courriers entrants divisé par deux, 24 % d’appels absorbés sur un échantillon de 3 millions d’appels entrants, 7 % des appels gérés hors heures ouvrées"],
+["Gestion des flux de mails entrants, première réponse, préqualification et orientation","Urssaf","S",""],
+["Aide à la réponse aux usagers","Ministères économiques et financiers : DGFiP (Econtact+), DGCCRF (Réponse conso) ; CNAV ; Maisons France Services (Albert) ; Établissements de santé : Hôpital Paris Saint Joseph - Marie Lannelongue, hôpital européen de Marseille","S","Maisons France Services : délai de réponse divisé par deux (de six à trois jours)"]]],
+["#Domaines sectoriels"],
+["Économie et finances – Gestion des finances publiques",[
+["Réponse de premier niveau aux utilisateurs de Chorus Pro et orientation vers un conseiller","Ministères économiques et financiers : AIFE (Chatbot Chorus Pro)","S","80 % de réponses traitées via le chatbot"],
+["Aide au ciblage des contrôles hiérarchisés de la dépense","Ministères économiques et financiers : AIFE (assistance au contrôle hiérarchisé de la dépense)","D",""]]],
+["Éducation et enseignement supérieur – Personnalisation de la prestation / accompagnement",[
+["Repérage des besoins spécifiques des élèves en français et mathématiques, outils pédagogiques personnalisés","Ministère de l’éducation nationale (MIA Seconde)","S",""]]],
+["Éducation et enseignement supérieur – Enseignement",[
+["Création de contenu pédagogique (génération de quizz à partir de supports)","Départements","T",""],
+["Préparation des cours, aide à la correction","CentraleSupélec (Aristote)","T","Gains de temps entre deux et quatre heures par semaine par enseignant"]]],
+["Justice et protection des populations – Justice administrative",[
+["Aide à la gestion des contentieux contre les décisions administratives (infractions au code de la route, par exemple)","Ministère de l’intérieur (Astrée)","T",""],
+["Gestion des requêtes du tribunal du stationnement payant (vérification de la complétude des dossiers, pré-remplissage de données)","Conseil d’État","",""],
+["Recherche documentaire (décisions, certificats, histoire d’un texte, jurisprudence, préparation d’une requête administrative)","Conseil d’État","",""]]],
+["Justice et protection des populations – Justice civile et pénale",[
+["Qualification de l’infraction pénale","Ministère de l’intérieur (PredNatinf)","T",""],
+["Transcription audio des auditions de mineurs victimes","Ministère de l’intérieur (Parole)","T",""],
+["Aide à l’instruction et la synthèse des procédures pénales","Cour d’appel de Paris (Mon assistant pénal)","",""],
+["Aide à l’instruction et la synthèse des procédures civiles","Cour d’appel de Paris (Mon assistant civil)","",""],
+["Classement et orientation des pourvois vers les chambres appropriées","Cour de cassation","",""],
+["Anonymisation des décisions de justice en vue de leur publication","Cour de cassation","",""]]],
+["Justice et protection des populations – Gestion des risques",[
+["Détection des non-conformités, d’évènements inhabituels ou de situations à risque (épisodes climatiques, feux de forêt, dépôt sauvage d’ordures …)","IGN (GéoAlbert, Panoramax) ; Collectivités territoriales : Région Centre-Val de Loire (PrevizO), départements (Indre-et-Loire (Copilot), Côte d’Or (jumeau numérique)), villes (Nîmes (Hydr.IA), Carnelle Pays-de-France)","D",""]]],
+["Mobilités, transports – Gestion des flux de voyageurs",[
+["Analyse des mobilités (analyse du stationnement, optimisation des temps de transport)","Collectivités territoriales : communauté d’agglomération du Sicoval (Tracking GPS), ville de Nancy","F",""]]],
+["Santé et solidarités – Accompagnement social",[
+["Assistant IA pour les travailleurs sociaux (aide à la rédaction de rapports et à l’instruction des dossiers)","Départements : Calvados (Agent14), Meurthe-et-Moselle, Isère, Haute-Saône, Côte d’Or, Corrèze, Ardennes, Deux-Sèvres","S","Meurthe-et-Moselle et Isère : facilitation du travail des travailleurs sociaux pour le suivi de l’aide sociale à l’enfance (ASE) et du revenu de solidarité active (RSA)"],
+["Traduction multilingue","Département des Pyrénées-Atlantiques","S",""]]],
+["Santé et solidarités – Retraites",[
+["Conseil aux TPE/PME sur les retraites","CNAV (IApasdequoi)","S",""]]],
+["Santé et solidarités – Recouvrement des cotisations",[
+["Traitement de la déclaration sociale nominative (DSN) pour correction d’erreurs déclaratives","Urssaf (DecaDNS)","T","Au-delà des gains de temps, amélioration du service rendu"]]],
+["Santé et solidarités – Planification et organisation des soins",[
+["Prise de rendez-vous, organisation des hôpitaux de jour","CHU de Nancy","T","Au-delà des gains de temps, amélioration du service rendu"],
+["Gestion et orientation des appels au centre « 15 » (numéro d’urgence)","Établissements de santé : GHT Yvelines Sud","Q",""],
+["Gestion des flux aux urgences (anticipation des flux de passage, planification des ressources)","Établissements de santé : GHT Nord Saône et Loire, GHT Yvelines Sud, Assistance publique - Hôpitaux de Marseille, CHU de Tours","S","Gains attendus (expérimentation en cours) : optimisation de l’affectation des ressources (humaines, capacitaires) et amélioration des délais de prise en charge des patients"]]],
+["Santé et solidarités – Prestation financière / financement des établissements de santé et médico-sociaux",[
+["Instruction des dossiers des MDPH","CNSA","Q","Gains attendus (expérimentation en cours) : réduction des délais d’instruction des dossiers de demande de prestations (5 mois en moyenne pour un délai légal de 4 mois maximum)"],
+["Aide à l’attribution de subventions aux pharmacies d’officine en difficulté financière","CNAM (CamelIA)","Q","Soutien au maillage territorial de l’offre officinale"],
+["Préparation du dialogue de gestion avec un opérateur (analyse du budget, de la situation financière, des documents fournis, préparation du dialogue)","Agences régionales de santé","T","Gain de temps de deux heures par dossier"]]],
+["Travail et emploi – Formation professionnelle",[
+["Analyse prédictive du marché de l’alternance et facilitation de l’appariement entre offres et demandes d’alternances","Ministères sociaux : DGEFP (Parole)","S",""],
+["Gestion des contrats d’apprentissage","Ministères sociaux : DGEFP (Power automate)","T",""],
+["Modération des enquêtes et verbatims laissés en ligne","Ministères sociaux : DGEFP (SIRIUS)","S",""]]],
+["Travail et emploi – Emploi",[
+["Rédaction des offres d’emploi","France Travail (ChatFT)","T",""],
+["Synthèse du dossier d’un demandeur d’emploi","France Travail (NEO)","T","Libère du temps pour l’entretien et la relation avec le demandeur"],
+["Remplissage automatique des démarches réalisées par les demandeurs d’emploi (speech to text) : test sur les contrats d’engagement jeune en Île-de-France","France Travail (QualifFT)","S",""]]],
+["Travail et emploi – Réponse aux citoyens",[
+["Réponse aux usagers par les inspecteurs du travail des DDETSPP","Ministères sociaux : DNUM","T",""]]]
 ]};
 const $=id=>document.getElementById(id);
 let type="g",dom=0,query="",cat="",shown=[],N=0;
 const ALL=[];
 for(const k in D)D[k].forEach((d,i)=>{if(d[1])d[1].forEach(e=>{e.id=++N;e.k=k;e.d=d;e.di=i;ALL.push(e)})});
-const AC={"AGEFIPH": ["Association managing the fund for the employment of people with disabilities", "Body that funds measures helping people with disabilities into private-sector employment.", "Association de gestion du fonds pour l’insertion professionnelle des personnes handicapées"], "AIFE": ["State Financial IT Agency", "Agency running the State’s financial information systems, including the Chorus Pro e-invoicing platform.", "Agence pour l’informatique financière de l’État"], "ANSM": ["French National Agency for Medicines and Health Products Safety", "France’s medicines and medical devices regulator.", "Agence nationale de sécurité du médicament et des produits de santé"], "APA": ["Personal autonomy allowance", "Benefit paid by French departments to help older people who need assistance with daily living.", "Allocation personnalisée d’autonomie"], "ARS": ["Regional Health Agency", "State agency that plans and oversees health and social care services in each region.", "Agence régionale de santé"], "ASE": ["Child welfare services", "French department service responsible for protecting children at risk and supporting their families.", "Aide sociale à l’enfance"], "BRGM": ["French Geological Survey", "France’s national geoscience agency.", "Bureau de recherches géologiques et minières"], "CNAF": ["National Family Allowance Fund", "National body of the family branch of social security; pays family, housing and minimum income benefits.", "Caisse nationale des allocations familiales"], "CNAM": ["National Health Insurance Fund", "National body of the health insurance branch of social security.", "Caisse nationale de l’assurance maladie"], "CNAV": ["National Old-Age Insurance Fund", "National body running the general pension scheme for private-sector employees.", "Caisse nationale d’assurance vieillesse"], "CNSA": ["National Solidarity Fund for Autonomy", "Social security branch funding support for older people and people with disabilities.", "Caisse nationale de solidarité pour l’autonomie"], "DAJ": ["Legal Affairs Directorate", "A ministry’s in-house legal department.", "Direction des affaires juridiques"], "DDETSPP": ["Departmental Directorate for Employment, Labour, Social Cohesion and Consumer Protection", "State office in each (smaller) French department covering labour inspection, social cohesion and consumer protection.", "Direction départementale de l’emploi, du travail, des solidarités et de la protection des populations"], "DGAFP": ["Directorate General for Administration and the Civil Service", "Central directorate for HR policy across the State civil service.", "Direction générale de l’administration et de la fonction publique"], "DGCCRF": ["Directorate General for Competition Policy, Consumer Affairs and Fraud Control", "France’s consumer protection and competition enforcement authority.", "Direction générale de la concurrence, de la consommation et de la répression des fraudes"], "DGCL": ["Directorate General for Local Authorities", "Directorate of the Ministry of Regional Planning and Decentralization overseeing local government.", "Direction générale des collectivités locales"], "DGDDI": ["Directorate General of Customs and Indirect Taxes", "French customs administration.", "Direction générale des douanes et droits indirects"], "DGE": ["Directorate General for Enterprise", "Economy ministry directorate for business and industrial policy.", "Direction générale des entreprises"], "DGEFP": ["General Delegation for Employment and Vocational Training", "Labour ministry directorate in charge of employment and vocational training policy.", "Délégation générale à l’emploi et à la formation professionnelle"], "DGFiP": ["Directorate General of Public Finances", "Tax and public accounting administration.", "Direction générale des finances publiques"], "DNUM": ["Digital Directorate (Ministries for Social Affairs)", "Directorate in charge of digital services and IT for the social affairs ministries.", "Direction du numérique (des ministères sociaux)"], "DSN": ["Monthly payroll social declaration", "Single monthly electronic return in which employers report payroll and social contribution data.", "Déclaration sociale nominative"], "EHPAD": ["Nursing home for dependent older people", "Residential care facility for older people who need daily assistance.", "Établissement d’hébergement pour personnes âgées dépendantes"], "FTE": ["Full-time equivalent", "", ""], "IGN": ["National Institute of Geographic and Forest Information", "France’s national mapping agency.", "Institut national de l’information géographique et forestière"], "MDPH": ["Departmental House for People with Disabilities", "One-stop shop in each French department that assesses disability rights and benefits.", "Maison départementale des personnes handicapées"], "MEAE": ["Ministry for Europe and Foreign Affairs", "", "Ministère de l’Europe et des affaires étrangères"], "OCS GE": ["Large-scale land cover database", "IGN’s detailed national land use and land cover dataset.", "Occupation du sol à grande échelle"], "PIAG": ["Generative AI Portal", "", "Portail des IA génératives"], "RSA": ["Active solidarity income (minimum income benefit)", "Minimum income benefit paid by French departments, with support towards employment.", "Revenu de solidarité active"], "UCANSS": ["Union of National Social Security Funds", "Federation of the national social security funds, handling joint HR, training and procurement matters.", "Union des caisses nationales de sécurité sociale"], "UGAP": ["Union of Public Purchasing Groups", "France’s national central purchasing body for the public sector.", "Union des groupements d’achats publics"], "UniHA": ["Hospital purchasing cooperative", "Cooperative purchasing network of French public hospitals.", "Union des hôpitaux pour les achats"], "Urssaf": ["Social security contribution collection agency", "Network that collects social security contributions from employers and the self-employed.", "Unions de recouvrement des cotisations de sécurité sociale et d’allocations familiales"]};
+const AC={"AGEFIPH": ["Association de gestion du fonds pour l’insertion professionnelle des personnes handicapées", "Organisme qui finance des mesures d’aide à l’insertion professionnelle des personnes handicapées dans le secteur privé."], "AIFE": ["Agence pour l’informatique financière de l’État", "Agence qui gère les systèmes d’information financiers de l’État, dont la plateforme de facturation électronique Chorus Pro."], "ANSM": ["Agence nationale de sécurité du médicament et des produits de santé", "Autorité française de régulation des médicaments et des dispositifs médicaux."], "APA": ["Allocation personnalisée d’autonomie", "Prestation versée par les départements pour aider les personnes âgées qui ont besoin d’aide dans les actes de la vie quotidienne."], "ARS": ["Agence régionale de santé", "Agence de l’État qui planifie et supervise les services de santé et d’action sociale dans chaque région."], "ASE": ["Aide sociale à l’enfance", "Service départemental chargé de protéger les enfants en danger et d’accompagner leurs familles."], "CNAF": ["Caisse nationale des allocations familiales", "Organisme national de la branche famille de la sécurité sociale ; il verse les prestations familiales, de logement et de revenu minimum."], "CNAM": ["Caisse nationale de l’assurance maladie", "Organisme national de la branche assurance maladie de la sécurité sociale."], "CNAV": ["Caisse nationale d’assurance vieillesse", "Organisme national qui gère le régime général de retraite des salariés du secteur privé."], "CNSA": ["Caisse nationale de solidarité pour l’autonomie", "Branche de la sécurité sociale qui finance l’aide aux personnes âgées et aux personnes handicapées."], "DAJ": ["Direction des affaires juridiques", "Service juridique interne d’un ministère."], "DDETSPP": ["Direction départementale de l’emploi, du travail, des solidarités et de la protection des populations", "Service de l’État présent dans chaque département de taille plus modeste, chargé de l’inspection du travail, de la cohésion sociale et de la protection des consommateurs."], "DGAFP": ["Direction générale de l’administration et de la fonction publique", "Direction centrale chargée de la politique de ressources humaines de la fonction publique de l’État."], "DGCCRF": ["Direction générale de la concurrence, de la consommation et de la répression des fraudes", "Autorité française de protection des consommateurs et de contrôle de la concurrence."], "DGCL": ["Direction générale des collectivités locales", "Direction du ministère chargé de l’aménagement du territoire et de la décentralisation, qui suit les collectivités territoriales."], "DGDDI": ["Direction générale des douanes et droits indirects", "Administration française des douanes."], "DGE": ["Direction générale des entreprises", "Direction du ministère de l’économie chargée de la politique des entreprises et de l’industrie."], "DGEFP": ["Délégation générale à l’emploi et à la formation professionnelle", "Direction du ministère du travail chargée de la politique de l’emploi et de la formation professionnelle."], "DGFiP": ["Direction générale des finances publiques", "Administration chargée des impôts et de la comptabilité publique."], "DNUM": ["Direction du numérique (des ministères sociaux)", "Direction chargée du numérique et des systèmes d’information des ministères sociaux."], "DSN": ["Déclaration sociale nominative", "Déclaration électronique mensuelle unique par laquelle les employeurs transmettent les données de paie et de cotisations sociales."], "EHPAD": ["Établissement d’hébergement pour personnes âgées dépendantes", "Établissement d’accueil pour personnes âgées qui ont besoin d’aide au quotidien."], "IGN": ["Institut national de l’information géographique et forestière", "Agence nationale française de cartographie."], "MDPH": ["Maison départementale des personnes handicapées", "Guichet unique de chaque département qui évalue les droits et les prestations liés au handicap."], "MEAE": ["Ministère de l’Europe et des affaires étrangères", ""], "OCS GE": ["Occupation du sol à grande échelle", "Base de données détaillée de l’IGN sur l’occupation et l’usage des sols."], "PIAG": ["Portail des IA génératives", ""], "RSA": ["Revenu de solidarité active", "Prestation de revenu minimum versée par les départements, assortie d’un accompagnement vers l’emploi."], "UCANSS": ["Union des caisses nationales de sécurité sociale", "Fédération des caisses nationales de sécurité sociale, chargée de sujets communs de ressources humaines, de formation et d’achats."], "UGAP": ["Union des groupements d’achats publics", "Centrale d’achat nationale du secteur public."], "UniHA": ["Union des hôpitaux pour les achats", "Réseau coopératif d’achats des hôpitaux publics français."], "Urssaf": ["Unions de recouvrement des cotisations de sécurité sociale et d’allocations familiales", "Réseau qui collecte les cotisations de sécurité sociale auprès des employeurs et des travailleurs indépendants."], "ETP": ["Équivalent temps plein", ""]};
 const ALIAS={"URSSAF":"Urssaf"};
 const KEYS=Object.keys(AC).concat(Object.keys(ALIAS)).sort((a,b)=>b.length-a.length);
 const RE=new RegExp("\\b("+KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")(s?)\\b","g");
@@ -271,7 +271,6 @@ function hideTip(){tip.hidden=true;tip.classList.remove("on");if(cur){cur.remove
 function showTip(b){const d=AC[b.dataset.k];tip.textContent="";
  const h=el("p","t-head");h.append(el("span","t-ac",b.dataset.k),el("strong","",d[0]));tip.append(h);
  if(d[1])tip.append(el("p","t-desc",d[1]));
- if(d[2])tip.append(el("p","t-fr","In French: "+d[2]));
  tip.hidden=false;cur=b;at=Date.now();b.setAttribute("aria-describedby","tip");
  const r=b.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight,vw=document.documentElement.clientWidth;
  const l=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8);let t=r.top-hh-14,pos="above";
@@ -303,16 +302,16 @@ const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 function match(e){
  if(cat&&(cat==="ND"?e[2]:e[2]!==cat))return false;
  return !query||norm([e[0],e[1],e[3],CATS[e[2]]||""].join(" ")).includes(norm(query))}
-function list(txt){if(!txt){return el("span","nd","N/A")}const u=el("ul");txt.split(" ; ").forEach(s=>{const li=el("li");rich(li,s);u.append(li)});return u}
+function list(txt){if(!txt){return el("span","nd","N.D.")}const u=el("ul");txt.split(" ; ").forEach(s=>{const li=el("li");rich(li,s);u.append(li)});return u}
 function card(e,domName){const a=el("article");a.id="cas-"+e.id;a.tabIndex=-1;
  if(domName)a.append(el("p","dom",domName));
  const h=el("h3");rich(h,e[0]);a.append(h);
  const dl=el("dl");
  const row=(k,v)=>{dl.append(el("dt","",k));const d=el("dd");d.append(v);dl.append(d)};
- row("Examples of public administrations using it",list(e[1]));
- row("Main type of reported benefit",e[2]?el("span","cat",CATS[e[2]]):el("span","nd","N/A"));
- row("Examples of reported benefits",list(e[3]));a.append(dl);
- const p=el("button","perma","Copy link");p.type="button";p.setAttribute("aria-label","Copy link : "+e[0]);p.onclick=()=>copyLink(p,e,"Link copied","Copy link");a.append(p);return a}
+ row("Exemples d’administrations publiques utilisatrices",list(e[1]));
+ row("Principale catégorie de gain déclaré",e[2]?el("span","cat",CATS[e[2]]):el("span","nd","N.D."));
+ row("Exemples de gains déclarés",list(e[3]));a.append(dl);
+ const p=el("button","perma","Copier le lien");p.type="button";p.setAttribute("aria-label","Copier le lien : "+e[0]);p.onclick=()=>copyLink(p,e,"Lien copié","Copier le lien");a.append(p);return a}
 function copyLink(b,e,okTxt,txt){
  const u=location.href.split("#")[0]+"#cas-"+e.id;
  const ok=()=>{b.textContent=okTxt;setTimeout(()=>{b.textContent=txt},2500)};
@@ -325,17 +324,17 @@ function render(){
  if(filtering()){
   nav.hidden=true;
   ALL.filter(match).forEach(e=>{shown.push(e);main.append(card(e,TYPES[e.k]+" – "+e.d[0]))});
-  let t=shown.length+" "+(shown.length>1?"results":"result");
-  if(query)t+=" for “"+query+"”";
-  if(cat)t+=" – "+(cat==="ND"?"N/A":CATS[cat]);
+  let t=shown.length+" "+(shown.length>1?"résultats":"résultat");
+  if(query)t+=" pour “"+query+"”";
+  if(cat)t+=" – "+(cat==="ND"?"N.D.":CATS[cat]);
   main.prepend(el("p","cnt",t));
-  if(!shown.length)main.append(el("p","nd","No use case matches."));
+  if(!shown.length)main.append(el("p","nd","Aucun cas d’usage ne correspond."));
  }else{
   nav.hidden=false;
   D[type].forEach((d,i)=>{if(!d[1]){nav.append(el("h2","",d[0].slice(1)));return}
    const b=el("button","",d[0]);b.type="button";b.append(" ");b.append(el("small","","("+d[1].length+")"));if(i===dom)b.setAttribute("aria-current","true");b.onclick=()=>go(type+"-"+i);nav.append(b)});
   const d=D[type][dom];main.append(el("h2","",d[0]));
-  main.append(el("p","cnt",d[1].length+" "+(d[1].length>1?"use cases":"use case")));
+  main.append(el("p","cnt",d[1].length+" "+(d[1].length>1?"cas d’usage":"cas d’usage")));
   d[1].forEach(e=>{shown.push(e);main.append(card(e))});
  }
  $("reset").hidden=!filtering();
@@ -348,12 +347,12 @@ function route(){
 function sync(){$("q").value=query;$("cat").value=cat}
 function csv(){
  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
- const rows=[["Type","Domain","Use case","Examples of public administrations using it","Main type of reported benefit","Examples of reported benefits"].map(q).join(";")];
- shown.forEach(e=>rows.push([TYPES[e.k],e.d[0],e[0],e[1],e[2]?CATS[e[2]]:"N/A",e[3]||"N/A"].map(q).join(";")));
+ const rows=[["Type","Domaine concerné","Cas d’usage","Exemples d’administrations publiques utilisatrices","Principale catégorie de gain déclaré","Exemples de gains déclarés"].map(q).join(";")];
+ shown.forEach(e=>rows.push([TYPES[e.k],e.d[0],e[0],e[1],e[2]?CATS[e[2]]:"N.D.",e[3]||"N.D."].map(q).join(";")));
  const b=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"});
- const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-use-cases-annex-vi.csv";document.body.append(a);a.click();a.remove()}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cas-usage-ia-annexe-vi.csv";document.body.append(a);a.click();a.remove()}
 const sel=$("cat");
-[["","All benefit types"]].concat(Object.keys(CATS).map(k=>[k,CATS[k]]),[["ND","N/A"]]).forEach(o=>{const x=el("option","",o[1]);x.value=o[0];sel.append(x)});
+[["","Toutes les catégories de gain"]].concat(Object.keys(CATS).map(k=>[k,CATS[k]]),[["ND","N.D."]]).forEach(o=>{const x=el("option","",o[1]);x.value=o[0];sel.append(x)});
 sel.onchange=e=>{cat=e.target.value;render()};
 $("q").oninput=e=>{query=e.target.value.trim();render()};
 $("reset").onclick=()=>{query="";cat="";sync();render()};
